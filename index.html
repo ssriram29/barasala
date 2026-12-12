@@ -172,10 +172,21 @@
 
         /* Om / Auspicious symbol */
         .auspicious-symbol {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
             font-size: 42px;
             color: var(--maroon);
             margin-bottom: 5px;
             animation: pulse 2s ease-in-out infinite;
+        }
+
+        .ganesha-icon {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            mix-blend-mode: multiply;
         }
 
         @keyframes pulse {
@@ -221,10 +232,9 @@
         .tagline {
             font-size: 15px;
             color: var(--text-light);
-            font-weight: 300;
-            margin-bottom: 10px;
-            font-style: italic;
-            line-height: 1.6;
+            font-weight: 400;
+            margin: 10px 0;
+            line-height: 1.7;
         }
 
         .tagline-te {
@@ -612,7 +622,10 @@
 
         <div class="card-content">
             <!-- Auspicious Symbol -->
-            <div class="auspicious-symbol">🕉️</div>
+            <div class="auspicious-symbol">
+                <span>🕉️</span>
+                <img src="ganesha.jpg" alt="Lord Ganesha" class="ganesha-icon">
+            </div>
 
             <div class="ornament">
                 <div class="ornament-line"></div>
@@ -625,8 +638,8 @@
             <h1 class="title-te" data-lang="te">నామకరణ వేడుక</h1>
 
             <!-- Tagline -->
-            <p class="tagline" data-lang="en">Join us as we celebrate the naming of our little blessing!</p>
-            <p class="tagline tagline-te" data-lang="te">మా చిన్నారికి నామకరణం చేసే శుభ సందర్భంలో మీ ఆశీర్వాదాలు అందించండి!</p>
+            <p class="tagline" data-lang="en">We cordially invite you and your family to grace this occasion with your presence, bless the couple, Sriram and Gayathri, and their newborn baby boy, and accept the hospitality extended by us, thereby making the occasion even more joyful for us.</p>
+            <p class="tagline tagline-te" data-lang="te">ఈ వేడుకలో మీరందరూ సకుటుంబ సమేతంగా పాల్గొని, శ్రీరామ్ – గాయత్రి దంపతులకు మరియు నవజాత చిరంజీవికి శుభాశీస్సులు అందజేసి, మేము అందించే విందును స్వీకరించి మమ్మల్ని ఆనందింపజేయగలరు.</p>
 
             <div class="ornament">
                 <div class="ornament-line"></div>

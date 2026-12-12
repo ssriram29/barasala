@@ -243,44 +243,19 @@
             font-size: 16px;
         }
 
-        /* Baby mystery section */
+        /* Baby photo */
         .baby-section {
-            background: linear-gradient(135deg, var(--cream), var(--cream-dark));
-            border-radius: 15px;
-            padding: 25px;
-            margin: 25px 0;
-            border: 1px dashed var(--gold);
-            position: relative;
+            margin: 22px 0;
         }
 
         .baby-photo {
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             height: auto;
             border-radius: 14px;
-            border: 3px solid var(--gold);
-            box-shadow: 0 8px 25px rgba(139, 26, 43, 0.16);
-            margin: 0 auto 16px;
+            box-shadow: 0 8px 24px rgba(139, 26, 43, 0.14);
+            margin: 0 auto;
             display: block;
-        }
-
-        .reveal-text {
-            font-size: 16px;
-            color: var(--maroon);
-            font-weight: 500;
-            line-height: 1.6;
-        }
-
-        .reveal-text-te {
-            font-family: 'Noto Sans Telugu', sans-serif;
-        }
-
-        .question-marks {
-            font-size: 28px;
-            color: var(--gold);
-            letter-spacing: 8px;
-            margin-top: 8px;
-            font-weight: 700;
         }
 
         /* Parents & Grandparents Footer */
@@ -291,7 +266,7 @@
         }
 
         .parents-section {
-            margin: 0 0 22px;
+            margin: 22px 0 0;
         }
 
         .parents-label {
@@ -299,7 +274,7 @@
             color: var(--text-light);
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-bottom: 8px;
+            margin-bottom: 14px;
             font-weight: 500;
         }
 
@@ -308,6 +283,22 @@
             text-transform: none;
             letter-spacing: 0;
             font-size: 15px;
+        }
+
+        .sub-label {
+            font-size: 11px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+            font-weight: 500;
+        }
+
+        .sub-label-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 13px;
         }
 
         .parents-names {
@@ -328,7 +319,7 @@
         }
 
         .grandparents-section {
-            margin-top: 18px;
+            margin-top: 8px;
         }
 
         .grandparents-grid {
@@ -647,12 +638,9 @@
                 <div class="ornament-line"></div>
             </div>
 
-            <!-- Baby Mystery Section -->
+            <!-- Baby Photo -->
             <div class="baby-section">
                 <img src="baby.png" alt="Our little blessing" class="baby-photo">
-                <p class="reveal-text" data-lang="en">The name will be revealed at the ceremony!</p>
-                <p class="reveal-text reveal-text-te" data-lang="te">పేరు వేడుకలో వెల్లడి చేయబడుతుంది!</p>
-                <div class="question-marks">? ? ?</div>
             </div>
 
             <!-- Details -->
@@ -724,22 +712,14 @@
                 </div>
             </div>
 
-            <!-- Parents & Grandparents -->
+            <!-- Hosted by: Grandparents & Parents -->
             <div class="family-footer">
-                <div class="parents-section">
-                    <p class="parents-label" data-lang="en">Hosted by the proud parents</p>
-                    <p class="parents-label parents-label-te" data-lang="te">గర్వంగా ఆహ్వానిస్తున్న తల్లిదండ్రులు</p>
-                    <p class="parents-names" data-lang="en">
-                        Gayathri Pratyusha <span class="ampersand">&</span> Sriram
-                    </p>
-                    <p class="parents-names parents-names-te" data-lang="te">
-                        గాయత్రి ప్రత్యూష <span class="ampersand">&</span> శ్రీరామ్
-                    </p>
-                </div>
+                <p class="parents-label" data-lang="en">Hosted by</p>
+                <p class="parents-label parents-label-te" data-lang="te">ఆహ్వానిస్తున్నవారు</p>
 
                 <div class="grandparents-section">
-                    <p class="parents-label" data-lang="en">With blessings from Grandparents</p>
-                    <p class="parents-label parents-label-te" data-lang="te">పెద్దల ఆశీస్సులతో</p>
+                    <p class="sub-label" data-lang="en">Grandparents</p>
+                    <p class="sub-label sub-label-te" data-lang="te">తాతయ్య, నానమ్మ &amp; అమ్మమ్మ</p>
                     <div class="grandparents-grid">
                         <div class="grandparent-card">
                             <p class="grandparent-names" data-lang="en">
@@ -754,6 +734,17 @@
                             <p class="grandparent-names grandparent-names-te" data-lang="te">నాగవాణి</p>
                         </div>
                     </div>
+                </div>
+
+                <div class="parents-section">
+                    <p class="sub-label" data-lang="en">Proud Parents</p>
+                    <p class="sub-label sub-label-te" data-lang="te">తల్లిదండ్రులు</p>
+                    <p class="parents-names" data-lang="en">
+                        Gayathri Pratyusha <span class="ampersand">&</span> Sriram
+                    </p>
+                    <p class="parents-names parents-names-te" data-lang="te">
+                        గాయత్రి ప్రత్యూష <span class="ampersand">&</span> శ్రీరామ్
+                    </p>
                 </div>
 
                 <div class="blessing-emoji">🙏🪔✨</div>

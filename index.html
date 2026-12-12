@@ -430,6 +430,48 @@
             margin-bottom: 8px;
         }
 
+        .cal-icon {
+            width: 38px;
+            height: 38px;
+            margin: 0 auto 10px;
+            border-radius: 7px;
+            overflow: hidden;
+            border: 1.5px solid var(--maroon);
+            background: white;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 2px 6px rgba(139, 26, 43, 0.15);
+        }
+
+        .cal-month {
+            background: var(--maroon);
+            color: var(--gold-light);
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 2px 0;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .cal-month-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            letter-spacing: 0;
+            font-size: 8.5px;
+            text-transform: none;
+        }
+
+        .cal-day {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--maroon);
+            line-height: 1;
+        }
+
         .detail-label {
             font-size: 11px;
             color: var(--text-light);
@@ -710,7 +752,13 @@
             <!-- Details -->
             <div class="details-grid">
                 <div class="detail-item">
-                    <div class="detail-icon">📅</div>
+                    <div class="cal-icon" aria-hidden="true">
+                        <div class="cal-month">
+                            <span data-lang="en">DEC</span>
+                            <span class="cal-month-te" data-lang="te">డిసెం</span>
+                        </div>
+                        <div class="cal-day">19</div>
+                    </div>
                     <div class="detail-label" data-lang="en">Date</div>
                     <div class="detail-label detail-label-te" data-lang="te">తేదీ</div>
                     <div class="detail-value" data-lang="en">December 19, 2026</div>

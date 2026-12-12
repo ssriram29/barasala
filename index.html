@@ -367,11 +367,20 @@
             margin-top: 10px;
         }
 
-        .grandparent-card {
-            padding: 6px 8px;
+        .grandparent-card,
+        .parent-card {
+            background: var(--cream);
+            border: 1px solid rgba(212, 168, 83, 0.3);
+            border-radius: 12px;
+            padding: 14px 12px;
             display: flex;
             align-items: center;
             justify-content: center;
+        }
+
+        .parent-card {
+            margin-top: 10px;
+            padding: 14px 16px;
         }
 
         .grandparent-names {
@@ -594,7 +603,11 @@
             }
 
             .grandparent-card {
-                padding: 4px;
+                padding: 12px 8px;
+            }
+
+            .parent-card {
+                padding: 12px;
             }
 
             .grandparent-names {
@@ -642,7 +655,7 @@
     <div class="particles" id="particles"></div>
 
     <!-- Background Music -->
-    <audio id="bg-music" src="bg-music.mp3" loop preload="auto"></audio>
+    <audio id="bg-music" src="bg-music.mp3" loop preload="auto" autoplay></audio>
 
     <div class="music-toggle">
         <button class="music-btn" id="music-btn" onclick="toggleMusic(event)" aria-label="Toggle background music">
@@ -790,12 +803,14 @@
                 <div class="parents-section">
                     <p class="sub-label" data-lang="en">Proud Parents</p>
                     <p class="sub-label sub-label-te" data-lang="te">తల్లిదండ్రులు</p>
-                    <p class="parents-names" data-lang="en">
-                        Gayathri Pratyusha <span class="ampersand">&</span> Sriram
-                    </p>
-                    <p class="parents-names parents-names-te" data-lang="te">
-                        గాయత్రి ప్రత్యూష <span class="ampersand">&</span> శ్రీరామ్
-                    </p>
+                    <div class="parent-card">
+                        <p class="parents-names" data-lang="en">
+                            Gayathri Pratyusha <span class="ampersand">&</span> Sriram
+                        </p>
+                        <p class="parents-names parents-names-te" data-lang="te">
+                            గాయత్రి ప్రత్యూష <span class="ampersand">&</span> శ్రీరామ్
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -874,31 +889,47 @@
 
         function tryStartMusic() {
             if (userPaused || !bgMusic.paused) return;
-            bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+            bgMusic.play().then(() => {
+                updateMusicUI(true);
+                removeUnlockListeners();
+            }).catch(() => {});
         }
 
         function toggleMusic(event) {
             event.stopPropagation();
             if (bgMusic.paused) {
                 userPaused = false;
-                bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+                bgMusic.play().then(() => {
+                    updateMusicUI(true);
+                    removeUnlockListeners();
+                }).catch(() => {});
             } else {
                 userPaused = true;
                 bgMusic.pause();
                 updateMusicUI(false);
+                removeUnlockListeners();
             }
+        }
+
+        function onFirstInteraction(e) {
+            if (!e.target.closest('.music-toggle')) {
+                tryStartMusic();
+            }
+        }
+
+        function removeUnlockListeners() {
+            ['click', 'touchend', 'keydown'].forEach(evt => {
+                document.removeEventListener(evt, onFirstInteraction);
+            });
         }
 
         bgMusic.addEventListener('play', () => updateMusicUI(true));
         bgMusic.addEventListener('pause', () => updateMusicUI(false));
+        bgMusic.addEventListener('canplay', tryStartMusic, { once: true });
 
         tryStartMusic();
         ['click', 'touchend', 'keydown'].forEach(evt => {
-            document.addEventListener(evt, (e) => {
-                if (!e.target.closest('.music-toggle')) {
-                    tryStartMusic();
-                }
-            }, { once: true });
+            document.addEventListener(evt, onFirstInteraction);
         });
     </script>
 </body>

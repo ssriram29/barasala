@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naming Ceremony Invitation | నామకరణ వేడుక ఆహ్వానం</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4A853;
+            --gold-light: #F0D98C;
+            --maroon: #8B1A2B;
+            --maroon-dark: #5E0B1A;
+            --cream: #FFF9F0;
+            --cream-dark: #F5EDE0;
+            --text-dark: #3A1A1A;
+            --text-light: #6B4B4B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans Telugu', sans-serif;
+            background: linear-gradient(135deg, #FFF9F0 0%, #F5EDE0 50%, #FAEBD7 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Floating decorative elements */
+        .floating-decor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-decor::before,
+        .floating-decor::after {
+            content: '✦';
+            position: fixed;
+            font-size: 20px;
+            color: var(--gold);
+            opacity: 0.3;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-decor::before {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-decor::after {
+            top: 20%;
+            right: 8%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.3; }
+            50% { transform: translateY(-20px) rotate(180deg); opacity: 0.6; }
+        }
+
+        /* Sparkle particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 4s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) translateY(0); }
+            50% { opacity: 0.6; transform: scale(1) translateY(-30px); }
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(139, 26, 43, 0.15);
+            overflow: hidden;
+            border: 2px solid var(--gold);
+        }
+
+        .lang-btn {
+            padding: 8px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Poppins', 'Noto Sans Telugu', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--maroon);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .lang-btn.active {
+            background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+            color: var(--gold-light);
+        }
+
+        .lang-btn:hover:not(.active) {
+            background: rgba(212, 168, 83, 0.15);
+        }
+
+        /* Main Card */
+        .invitation-card {
+            position: relative;
+            z-index: 1;
+            background: white;
+            border-radius: 20px;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(139, 26, 43, 0.12), 0 0 0 1px rgba(212, 168, 83, 0.3);
+            overflow: hidden;
+            animation: cardEnter 1s ease-out;
+        }
+
+        @keyframes cardEnter {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Top decorative border */
+        .card-top-border {
+            height: 8px;
+            background: linear-gradient(90deg, var(--gold), var(--maroon), var(--gold), var(--maroon), var(--gold));
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .card-content {
+            padding: 40px 35px;
+            text-align: center;
+        }
+
+        /* Om / Auspicious symbol */
+        .auspicious-symbol {
+            font-size: 42px;
+            color: var(--maroon);
+            margin-bottom: 5px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Decorative mandala-like ornament */
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 15px 0;
+            color: var(--gold);
+            font-size: 14px;
+        }
+
+        .ornament-line {
+            height: 1px;
+            width: 60px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Title */
+        .title-en {
+            font-family: 'Great Vibes', cursive;
+            font-size: 42px;
+            color: var(--maroon);
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        .title-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            font-size: 28px;
+            color: var(--maroon);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        /* Tagline */
+        .tagline {
+            font-size: 15px;
+            color: var(--text-light);
+            font-weight: 300;
+            margin-bottom: 10px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .tagline-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            font-style: normal;
+            font-size: 16px;
+        }
+
+        /* Baby mystery section */
+        .baby-section {
+            background: linear-gradient(135deg, var(--cream), var(--cream-dark));
+            border-radius: 15px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 1px dashed var(--gold);
+            position: relative;
+        }
+
+        .baby-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: gentle-bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes gentle-bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .reveal-text {
+            font-size: 16px;
+            color: var(--maroon);
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        .reveal-text-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+        }
+
+        .question-marks {
+            font-size: 28px;
+            color: var(--gold);
+            letter-spacing: 8px;
+            margin-top: 8px;
+            font-weight: 700;
+        }
+
+        /* Parents */
+        .parents-section {
+            margin: 25px 0;
+        }
+
+        .parents-label {
+            font-size: 13px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .parents-label-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 15px;
+        }
+
+        .parents-names {
+            font-size: 22px;
+            color: var(--maroon);
+            font-weight: 600;
+        }
+
+        .parents-names-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+        }
+
+        .ampersand {
+            color: var(--gold);
+            font-family: 'Great Vibes', cursive;
+            font-size: 26px;
+            margin: 0 8px;
+        }
+
+        /* Details Grid */
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .detail-item {
+            padding: 20px 15px;
+            background: var(--cream);
+            border-radius: 12px;
+            border: 1px solid rgba(212, 168, 83, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-3px);
+        }
+
+        .detail-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .detail-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        .detail-label-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 13px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .detail-value-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+        }
+
+        /* Countdown */
+        .countdown-section {
+            margin: 30px 0 10px;
+        }
+
+        .countdown-title {
+            font-size: 14px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .countdown-title-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 16px;
+        }
+
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+            color: white;
+            border-radius: 12px;
+            padding: 15px 10px;
+            min-width: 75px;
+            box-shadow: 0 6px 20px rgba(139, 26, 43, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+        }
+
+        .countdown-number {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 5px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .countdown-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        .countdown-label-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 11px;
+        }
+
+        /* Event passed message */
+        .event-passed {
+            background: linear-gradient(135deg, var(--cream), var(--cream-dark));
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid var(--gold);
+        }
+
+        .event-passed p {
+            color: var(--maroon);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* Footer blessing */
+        .blessing {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(212, 168, 83, 0.3);
+        }
+
+        .blessing-text {
+            font-size: 14px;
+            color: var(--text-light);
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .blessing-text-te {
+            font-family: 'Noto Sans Telugu', sans-serif;
+            font-style: normal;
+            font-size: 15px;
+        }
+
+        .blessing-emoji {
+            font-size: 24px;
+            margin-top: 10px;
+        }
+
+        /* Card bottom border */
+        .card-bottom-border {
+            height: 8px;
+            background: linear-gradient(90deg, var(--gold), var(--maroon), var(--gold), var(--maroon), var(--gold));
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .card-content {
+                padding: 30px 20px;
+            }
+
+            .title-en {
+                font-size: 32px;
+            }
+
+            .title-te {
+                font-size: 22px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .countdown-item {
+                min-width: 65px;
+                padding: 12px 8px;
+            }
+
+            .countdown-number {
+                font-size: 26px;
+            }
+
+            .lang-toggle {
+                top: 10px;
+                right: 10px;
+            }
+
+            .lang-btn {
+                padding: 6px 14px;
+                font-size: 12px;
+            }
+        }
+
+        /* Language visibility */
+        [data-lang="te"] { display: none; }
+
+        body.telugu [data-lang="en"] { display: none; }
+        body.telugu [data-lang="te"] { display: block; }
+        body.telugu span[data-lang="te"],
+        body.telugu .countdown-label[data-lang="te"] { display: inline; }
+        body.telugu span[data-lang="en"],
+        body.telugu .countdown-label[data-lang="en"] { display: none; }
+
+        /* Map link */
+        .map-link {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--maroon);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--gold);
+            transition: color 0.3s;
+        }
+        .map-link:hover {
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-decor"></div>
+
+    <!-- Sparkle particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Language Toggle -->
+    <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-en" onclick="switchLang('en')">English</button>
+        <button class="lang-btn" id="btn-te" onclick="switchLang('te')">తెలుగు</button>
+    </div>
+
+    <!-- Main Invitation Card -->
+    <div class="invitation-card">
+        <div class="card-top-border"></div>
+
+        <div class="card-content">
+            <!-- Auspicious Symbol -->
+            <div class="auspicious-symbol">🕉️</div>
+
+            <div class="ornament">
+                <div class="ornament-line"></div>
+                <span>✦</span>
+                <div class="ornament-line"></div>
+            </div>
+
+            <!-- Title -->
+            <h1 class="title-en" data-lang="en">Naming Ceremony</h1>
+            <h1 class="title-te" data-lang="te">నామకరణ వేడుక</h1>
+
+            <!-- Tagline -->
+            <p class="tagline" data-lang="en">Join us as we celebrate the naming of our little blessing!</p>
+            <p class="tagline tagline-te" data-lang="te">మా చిన్నారికి నామకరణం చేసే శుభ సందర్భంలో మీ ఆశీర్వాదాలు అందించండి!</p>
+
+            <div class="ornament">
+                <div class="ornament-line"></div>
+                <span>✦</span>
+                <div class="ornament-line"></div>
+            </div>
+
+            <!-- Baby Mystery Section -->
+            <div class="baby-section">
+                <div class="baby-icon">👶</div>
+                <p class="reveal-text" data-lang="en">The name will be revealed at the ceremony!</p>
+                <p class="reveal-text reveal-text-te" data-lang="te">పేరు వేడుకలో వెల్లడి చేయబడుతుంది!</p>
+                <div class="question-marks">? ? ?</div>
+            </div>
+
+            <!-- Parents -->
+            <div class="parents-section">
+                <p class="parents-label" data-lang="en">Hosted by the proud parents</p>
+                <p class="parents-label parents-label-te" data-lang="te">గర్వంగా ఆహ్వానిస్తున్న తల్లిదండ్రులు</p>
+                <p class="parents-names" data-lang="en">
+                    Sriram <span class="ampersand">&</span> Gayathri
+                </p>
+                <p class="parents-names parents-names-te" data-lang="te">
+                    శ్రీరామ్ <span class="ampersand">&</span> గాయత్రి
+                </p>
+            </div>
+
+            <div class="ornament">
+                <div class="ornament-line"></div>
+                <span>✦</span>
+                <div class="ornament-line"></div>
+            </div>
+
+            <!-- Details -->
+            <div class="details-grid">
+                <div class="detail-item">
+                    <div class="detail-icon">📅</div>
+                    <div class="detail-label" data-lang="en">Date</div>
+                    <div class="detail-label detail-label-te" data-lang="te">తేదీ</div>
+                    <div class="detail-value" data-lang="en">December 19, 2026</div>
+                    <div class="detail-value detail-value-te" data-lang="te">డిసెంబర్ 19, 2026</div>
+                </div>
+
+                <div class="detail-item">
+                    <div class="detail-icon">🕥</div>
+                    <div class="detail-label" data-lang="en">Time</div>
+                    <div class="detail-label detail-label-te" data-lang="te">సమయం</div>
+                    <div class="detail-value" data-lang="en">10:30 AM</div>
+                    <div class="detail-value detail-value-te" data-lang="te">ఉదయం 10:30</div>
+                </div>
+
+                <div class="detail-item full-width">
+                    <div class="detail-icon">📍</div>
+                    <div class="detail-label" data-lang="en">Venue</div>
+                    <div class="detail-label detail-label-te" data-lang="te">ప్రదేశం</div>
+                    <div class="detail-value" data-lang="en">Jaanu Panda Convention, Hyderabad</div>
+                    <div class="detail-value detail-value-te" data-lang="te">జాను పాండా కన్వెన్షన్, హైదరాబాద్</div>
+                    <a href="https://maps.google.com/?q=Jaanu+Panda+Convention+Hyderabad" target="_blank" class="map-link" data-lang="en">📌 View on Maps</a>
+                    <a href="https://maps.google.com/?q=Jaanu+Panda+Convention+Hyderabad" target="_blank" class="map-link" data-lang="te">📌 మ్యాప్‌లో చూడండి</a>
+                </div>
+            </div>
+
+            <!-- Countdown -->
+            <div class="countdown-section">
+                <p class="countdown-title" data-lang="en">⏳ Counting Down To The Big Day ⏳</p>
+                <p class="countdown-title countdown-title-te" data-lang="te">⏳ శుభ ముహూర్తానికి మిగిలిన సమయం ⏳</p>
+
+                <div class="countdown-grid" id="countdown">
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="days">--</div>
+                        <div class="countdown-label" data-lang="en">Days</div>
+                        <div class="countdown-label countdown-label-te" data-lang="te">రోజులు</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="hours">--</div>
+                        <div class="countdown-label" data-lang="en">Hours</div>
+                        <div class="countdown-label countdown-label-te" data-lang="te">గంటలు</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="minutes">--</div>
+                        <div class="countdown-label" data-lang="en">Minutes</div>
+                        <div class="countdown-label countdown-label-te" data-lang="te">నిమిషాలు</div>
+                    </div>
+                    <div class="countdown-item">
+                        <div class="countdown-number" id="seconds">--</div>
+                        <div class="countdown-label" data-lang="en">Seconds</div>
+                        <div class="countdown-label countdown-label-te" data-lang="te">సెకన్లు</div>
+                    </div>
+                </div>
+
+                <div id="event-passed" class="event-passed" style="display: none;">
+                    <p data-lang="en">🎉 The ceremony has taken place! Thank you for your blessings! 🎉</p>
+                    <p data-lang="te">🎉 వేడుక జరిగిపోయింది! మీ ఆశీర్వాదాలకు ధన్యవాదాలు! 🎉</p>
+                </div>
+            </div>
+
+            <!-- Blessing -->
+            <div class="blessing">
+                <p class="blessing-text" data-lang="en">"Every child is a blessing, a gift from above,<br>a bundle of joy, a reason to love."</p>
+                <p class="blessing-text blessing-text-te" data-lang="te">"ప్రతి బిడ్డ ఒక వరం, దేవుని బహుమానం,<br>ఆనందపు మూట, ప్రేమకు కారణం."</p>
+                <div class="blessing-emoji">🙏🪔✨</div>
+            </div>
+        </div>
+
+        <div class="card-bottom-border"></div>
+    </div>
+
+    <script>
+        // === Event Date: December 19, 2026, 10:30 AM IST ===
+        const eventDate = new Date('2026-12-19T10:30:00+05:30');
+
+        // === Countdown Timer ===
+        function updateCountdown() {
+            const now = new Date();
+            const diff = eventDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdown').style.display = 'none';
+                document.getElementById('event-passed').style.display = 'block';
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // === Language Toggle ===
+        function switchLang(lang) {
+            if (lang === 'te') {
+                document.body.classList.add('telugu');
+            } else {
+                document.body.classList.remove('telugu');
+            }
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-te').classList.toggle('active', lang === 'te');
+        }
+
+        // === Sparkle Particles ===
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                particle.style.animationDuration = (3 + Math.random() * 3) + 's';
+                particle.style.width = (4 + Math.random() * 4) + 'px';
+                particle.style.height = particle.style.width;
+                container.appendChild(particle);
+            }
+        }
+
+        createParticles();
+    </script>
+</body>
+</html>

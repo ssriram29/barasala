@@ -134,6 +134,44 @@
             background: rgba(212, 168, 83, 0.15);
         }
 
+        /* Music Toggle */
+        .music-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 100;
+            display: flex;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(139, 26, 43, 0.15);
+            overflow: hidden;
+            border: 2px solid var(--gold);
+        }
+
+        .music-btn {
+            padding: 8px 16px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Poppins', 'Noto Sans Telugu', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--maroon);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .music-btn.playing {
+            background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+            color: var(--gold-light);
+        }
+
+        .music-btn:hover:not(.playing) {
+            background: rgba(212, 168, 83, 0.15);
+        }
+
         /* Main Card */
         .invitation-card {
             position: relative;
@@ -330,10 +368,7 @@
         }
 
         .grandparent-card {
-            background: var(--cream);
-            border: 1px solid rgba(212, 168, 83, 0.3);
-            border-radius: 12px;
-            padding: 14px 12px;
+            padding: 6px 8px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -544,12 +579,22 @@
                 font-size: 12px;
             }
 
+            .music-toggle {
+                top: 10px;
+                left: 10px;
+            }
+
+            .music-btn {
+                padding: 6px 12px;
+                font-size: 12px;
+            }
+
             .grandparents-grid {
                 gap: 10px;
             }
 
             .grandparent-card {
-                padding: 12px 8px;
+                padding: 4px;
             }
 
             .grandparent-names {
@@ -595,6 +640,17 @@
 
     <!-- Sparkle particles -->
     <div class="particles" id="particles"></div>
+
+    <!-- Background Music -->
+    <audio id="bg-music" src="bg-music.mp3" loop preload="auto"></audio>
+
+    <div class="music-toggle">
+        <button class="music-btn" id="music-btn" onclick="toggleMusic(event)" aria-label="Toggle background music">
+            <span id="music-icon">🔇</span>
+            <span data-lang="en">Music</span>
+            <span data-lang="te">సంగీతం</span>
+        </button>
+    </div>
 
     <!-- Language Toggle -->
     <div class="lang-toggle">
@@ -804,6 +860,46 @@
         }
 
         createParticles();
+
+        // === Background Music ===
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        const musicIcon = document.getElementById('music-icon');
+        let userPaused = false;
+
+        function updateMusicUI(isPlaying) {
+            musicIcon.textContent = isPlaying ? '🔊' : '🔇';
+            musicBtn.classList.toggle('playing', isPlaying);
+        }
+
+        function tryStartMusic() {
+            if (userPaused || !bgMusic.paused) return;
+            bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+        }
+
+        function toggleMusic(event) {
+            event.stopPropagation();
+            if (bgMusic.paused) {
+                userPaused = false;
+                bgMusic.play().then(() => updateMusicUI(true)).catch(() => {});
+            } else {
+                userPaused = true;
+                bgMusic.pause();
+                updateMusicUI(false);
+            }
+        }
+
+        bgMusic.addEventListener('play', () => updateMusicUI(true));
+        bgMusic.addEventListener('pause', () => updateMusicUI(false));
+
+        tryStartMusic();
+        ['click', 'touchend', 'keydown'].forEach(evt => {
+            document.addEventListener(evt, (e) => {
+                if (!e.target.closest('.music-toggle')) {
+                    tryStartMusic();
+                }
+            }, { once: true });
+        });
     </script>
 </body>
 </html>

@@ -281,18 +281,21 @@
             font-size: 16px;
         }
 
-        /* Baby photo */
+        /* Baby & Family Photos */
         .baby-section {
             margin: 22px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            align-items: center;
         }
 
         .baby-photo {
             width: 100%;
-            max-width: 440px;
-            height: auto;
+            aspect-ratio: 3 / 2;
+            object-fit: cover;
             border-radius: 14px;
             box-shadow: 0 8px 24px rgba(139, 26, 43, 0.14);
-            margin: 0 auto;
             display: block;
         }
 
@@ -611,6 +614,14 @@
                 grid-template-columns: 1fr;
             }
 
+            .baby-section {
+                gap: 10px;
+            }
+
+            .baby-photo {
+                border-radius: 10px;
+            }
+
             .countdown-item {
                 min-width: 65px;
                 padding: 12px 8px;
@@ -744,9 +755,10 @@
                 <div class="ornament-line"></div>
             </div>
 
-            <!-- Baby Photo -->
+            <!-- Family Photos -->
             <div class="baby-section">
-                <img src="baby.png" alt="Our little blessing" class="baby-photo">
+                <img src="baby.png" alt="Parents with baby" class="baby-photo">
+                <img src="GP_kid.png" alt="Grandparents with baby" class="baby-photo">
             </div>
 
             <!-- Details -->
